@@ -92,6 +92,17 @@ npm run dev
 
 Vite proxies `/api` to `http://localhost:8000`. Open the local URL printed by Vite.
 
+## Deploy a shareable prototype
+
+The repository includes a Render Blueprint for a **single-service deployment**: the Docker build compiles the React UI, then FastAPI serves both the UI and API from the same origin. This avoids a separate frontend/backend CORS setup.
+
+1. Open [Render Blueprint](https://render.com/deploy) and connect this GitHub repository.
+2. Render detects `render.yaml` and creates the `sarvashrest-ai` web service.
+3. Add the event endpoint and private key in the service's Environment settings when available. Keep both as secret environment variables; never add them to GitHub.
+4. Deploy. The public URL serves the app; append `/api/health` to check whether it is in sample or live Param 2 mode.
+
+The free web service may spin down when idle. Until the BharatGen endpoint and key are configured, the UI deliberately displays **SAMPLE MODE** and uses only local lexical matching. A live Param 2 search is not claimed until the event API is configured and tested.
+
 ## Environment variables
 
 | Variable | Purpose |
