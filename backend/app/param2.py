@@ -33,10 +33,12 @@ async def embed(texts: list[str], *, query: bool = False) -> list[list[float]]:
         raise Param2ConfigurationError("PARAM2_DIMENSIONS must be 256, 512, 1024 or 2048.")
 
     payload: dict[str, Any] = {
-        "model": os.getenv("PARAM2_MODEL", "Param2-Embedding-1B"),
         "input": texts,
         "dimensions": dimensions,
     }
+    model_name = os.getenv("PARAM2_MODEL", "").strip()
+    if model_name:
+        payload["model"] = model_name
     # BharatGen's published recipe instructs queries and leaves passages unprompted.
     if query:
         payload["instruction"] = "Retrieve text based on user query."
