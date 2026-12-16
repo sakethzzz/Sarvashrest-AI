@@ -15,7 +15,7 @@ const examples = [
 ];
 const categories = ["All", "Scholarships", "Jobs & Careers", "Skills & Training", "Public Opportunities"];
 const educationLevels = ["All", "School", "Diploma", "Undergraduate", "Postgraduate"];
-const languageNames = ["Auto-detect", "English", "हिन्दी", "বাংলা", "తెలుగు", "मराठी", "தமிழ்", "ગુજરાતી", "ಕನ್ನಡ", "മലയാളം", "ଓଡ଼ିଆ", "ਪੰਜਾਬੀ", "অসমীয়া", "اردو", "संस्कृत"];
+const languageNames = ["Auto-detect", "English", "অসমীয়া", "বাংলা", "बड़ो", "डोगरी", "ગુજરાતી", "हिन्दी", "ಕನ್ನಡ", "ಕಶ್ಮೀರಿ", "कोंकणी", "मैथिली", "മലയാളം", "মণিপুরী", "मराठी", "नेपाली", "ଓଡ଼ିଆ", "ਪੰਜਾਬੀ", "संस्कृत", "संताली", "سنڌي", "தமிழ்", "తెలుగు", "اردو"];
 
 function IconButton({ label, onClick, children, className = "" }) {
   return <button className={`icon-button ${className}`} aria-label={label} title={label} onClick={onClick}>{children}</button>;
@@ -41,7 +41,7 @@ function ResultCard({ item, index, saved, onSave }) {
       {item.eligibility?.slice(0, 2).map((line, i) => <p key={i}><Check size={14}/>{line}</p>)}
     </div>
     <div className="result-foot">
-      <div className="match-info"><span className="match-dot"/><span>{item.match_label || "Relevant match"}</span><span className="score" title="Raw similarity score, not a calibrated probability">{Math.round((item.score || 0) * 100)} similarity</span></div>
+      <div className="match-info"><span className="match-dot"/><span>{item.match_label || "Saved opportunity"}</span>{typeof item.score === "number" && <span className="score" title="Raw similarity score, not a calibrated probability">{Math.round(item.score * 100)} similarity</span>}</div>
       <a className="text-link" href={item.source_url} target="_blank" rel="noreferrer">Official source <ExternalLink size={13}/></a>
     </div>
     <div className="source-note">{item.source_name} · {item.source_type}</div>
@@ -103,7 +103,7 @@ function Landing({ onExplore, mode }) {
       <div className="section-wrap language-inner">
         <div><span className="eyebrow">MADE FOR INDIA'S VOICES</span><h2>Many scripts.<br/><em>One shared meaning.</em></h2><p>Search across the 22 scheduled Indian languages and English supported by Param 2 Embedding. Coverage does not mean identical performance in every language.</p></div>
         <div className="language-cloud">
-          {["हिन्दी","বাংলা","తెలుగు","मराठी","தமிழ்","ગુજરાતી","ಕನ್ನಡ","മലയാളം","ଓଡ଼ିଆ","ਪੰਜਾਬੀ","অসমীয়া","اردو","English","संस्कृत"].map((word,i)=><motion.span key={word} className={`lang-pill pill-${i%4}`} whileHover={{ scale:1.08, y:-3 }}>{word}</motion.span>)}
+          {["हिन्दी","বাংলা","తెలుగు","मराठी","தமிழ்","ગુજરાતી","ಕನ್ನಡ","മലയാളം","ଓଡ଼ିଆ","ਪੰਜਾਬੀ","অসমীয়া","اردو","English","संस्कृत","बड़ो","डोगरी","कोंकणी","मैथिली","नेपाली","संताली","سنڌي","کٲشُر","মণিপুরী"].map((word,i)=><motion.span key={word} className={`lang-pill pill-${i%4}`} whileHover={{ scale:1.08, y:-3 }}>{word}</motion.span>)}
         </div>
       </div>
     </section>
