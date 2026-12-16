@@ -34,7 +34,7 @@ async def main():
     report = {
         "model": "BharatGen Param 2 Embedding",
         "mode": "live Param 2",
-        "test_cases": len(CASES),
+        "test_cases": len(CASES),\n        "languages_tested": sorted({case["language"] for case in CASES}),
         "recall_at_5": round(sum(recalls) / len(recalls), 4),
         "precision_at_5": round(sum(precisions) / len(precisions), 4),
         "mrr_at_5": round(sum(reciprocal_ranks) / len(reciprocal_ranks), 4),
