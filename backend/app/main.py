@@ -6,6 +6,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
@@ -68,6 +69,12 @@ async def search_endpoint(payload: SearchRequest):
         raise HTTPException(status_code=500, detail="Search failed safely. Please try again.") from exc
 
 
-@app.get("/")
-async def root():
-    return {"message": "SARVASHREST AI API", "docs": "/docs", "health": "/api/health"}
+# In the container deployment, FastAPI serves the built React app and API from
+# one origin. Local Vite development continues to use its /api proxy.
+static_dir = Path(__file__).resolve().parent / "static"
+if static_dir.is_dir() and (static_dir / "index.html").is_file():
+    app.mount("/", StaticFiles(directory=static_dir, html=True), name="frontend")
+else:
+    @app.get("/")
+    async def root():
+        return {"message": "SARVASHREST AI API", "docs": "/docs", "health": "/api/health"}
