@@ -64,7 +64,7 @@ Set the event credentials in `backend/.env`:
 ```env
 PARAM2_API_KEY=your_event_key
 PARAM2_EMBEDDINGS_URL=https://YOUR-EVENT-ENDPOINT/v1/embeddings
-PARAM2_MODEL=Param2-Embedding-1B
+PARAM2_MODEL=  # only if the event gateway requires a model field
 PARAM2_DIMENSIONS=1024
 ```
 
@@ -88,7 +88,7 @@ Vite proxies `/api` to `http://localhost:8000`. Open the local URL printed by Vi
 |---|---|
 | `PARAM2_API_KEY` | Private event API key |
 | `PARAM2_EMBEDDINGS_URL` | Exact event embeddings endpoint |
-| `PARAM2_MODEL` | Model identifier required by the gateway |
+| `PARAM2_MODEL` | Optional model identifier; set only if required by the event gateway |
 | `PARAM2_DIMENSIONS` | 256, 512, 1024 or 2048 |
 | `PARAM2_TIMEOUT_SECONDS` | Request timeout |
 | `CORS_ORIGINS` | Allowed frontend origins |
