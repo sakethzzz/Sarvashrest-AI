@@ -41,7 +41,7 @@ function ResultCard({ item, index, saved, onSave }) {
       {item.eligibility?.slice(0, 2).map((line, i) => <p key={i}><Check size={14}/>{line}</p>)}
     </div>
     <div className="result-foot">
-      <div className="match-info"><span className="match-dot"/><span>{item.match_label || "Relevant match"}</span><span className="score">{Math.round((item.score || 0) * 100)}%</span></div>
+      <div className="match-info"><span className="match-dot"/><span>{item.match_label || "Relevant match"}</span><span className="score" title="Raw similarity score, not a calibrated probability">{Math.round((item.score || 0) * 100)} similarity</span></div>
       <a className="text-link" href={item.source_url} target="_blank" rel="noreferrer">Official source <ExternalLink size={13}/></a>
     </div>
     <div className="source-note">{item.source_name} · {item.source_type}</div>
@@ -119,7 +119,7 @@ function SearchApp({ onHome, theme, onTheme, mode, onMode }) {
   const [category, setCategory] = useState("All");
   const [education, setEducation] = useState("All");
   const [language, setLanguage] = useState("Auto-detect");
-  const [results, setResults] = useState([]);
+  const [results, setResults] = useState([]);\n  const [catalogue, setCatalogue] = useState([]);
   const [searched, setSearched] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -129,7 +129,7 @@ function SearchApp({ onHome, theme, onTheme, mode, onMode }) {
   const [view, setView] = useState("search");
 
   useEffect(() => {
-    fetch("/api/health").then(r=>r.json()).then(d=>setApiMode(d.mode || "demo")).catch(()=>setApiMode("offline"));
+    fetch("/api/health").then(r=>r.json()).then(d=>setApiMode(d.mode || "demo")).catch(()=>setApiMode("offline"));\n    fetch("/api/catalogue").then(r=>r.json()).then(d=>setCatalogue(d.records || [])).catch(()=>setCatalogue([]));
   }, []);
 
   useEffect(() => localStorage.setItem("sarva-saved", JSON.stringify(saved)), [saved]);
@@ -153,7 +153,7 @@ function SearchApp({ onHome, theme, onTheme, mode, onMode }) {
     } finally { setLoading(false); }
   }
 
-  const visibleSaved = useMemo(()=>results.filter(item=>saved.includes(item.id)),[results,saved]);
+  const visibleSaved = useMemo(()=>catalogue.filter(item=>saved.includes(item.id)),[catalogue,saved]);
 
   return <div className="app-shell">
     <header className="app-header">
@@ -190,7 +190,7 @@ function SearchApp({ onHome, theme, onTheme, mode, onMode }) {
             <div className="results-grid">{results.map((item,index)=><ResultCard key={item.id} item={item} index={index} saved={saved.includes(item.id)} onSave={toggleSave}/>)}</div>
             <p className="results-disclaimer">Information is a discovery aid, not an eligibility decision. Verify current details, dates and requirements with the official source.</p>
           </div>}
-        </> : <div className="saved-view"><span className="eyebrow">KEPT CLOSE</span><h1>Your saved <em>possibilities.</em></h1><p>Items you saved during this session appear here.</p>{saved.length===0?<div className="empty-state"><Heart size={24}/><h3>Nothing saved yet</h3><p>Explore opportunities and tap the heart to keep one here.</p><button className="quiet-link" onClick={()=>setView("search")}>Back to discover <ArrowRight size={14}/></button></div>:<div className="results-grid">{visibleSaved.map((item,index)=><ResultCard key={item.id} item={item} index={index} saved={true} onSave={toggleSave}/>)}</div>}</div>}
+        </> : <div className="saved-view"><span className="eyebrow">KEPT CLOSE</span><h1>Your saved <em>possibilities.</em></h1><p>Your saved items stay on this device between visits.</p>{saved.length===0?<div className="empty-state"><Heart size={24}/><h3>Nothing saved yet</h3><p>Explore opportunities and tap the heart to keep one here.</p><button className="quiet-link" onClick={()=>setView("search")}>Back to discover <ArrowRight size={14}/></button></div>:<div className="results-grid">{visibleSaved.map((item,index)=><ResultCard key={item.id} item={item} index={index} saved={true} onSave={toggleSave}/>)}</div>}</div>}
       </section>
     </div>
     <footer className="app-footer"><span>© 2026 SARVASHREST AI</span><span>Meaning-first discovery · Powered by BharatGen Param 2</span><a href="https://bharatgen.com/models/text/param-2-embedding/" target="_blank" rel="noreferrer">About the model <ExternalLink size={12}/></a></footer>
