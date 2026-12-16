@@ -9,12 +9,13 @@ from .retrieval import search
 
 # Human-review these relevance labels before using the numbers in a submission.
 CASES = [
-    {"query":"I need money help for my college studies", "relevant":["nsp","csss","nsp-post-matric"]},
-    {"query":"engineering scholarship for girls", "relevant":["aicte-pragati"]},
-    {"query":"scholarship for science degree students", "relevant":["inspire-she","nsp","csss"]},
-    {"query":"I am looking for a job and career guidance", "relevant":["ncs"]},
-    {"query":"free skill training and certification", "relevant":["skill-india"]},
-    {"query":"government quiz or competition to participate in", "relevant":["mygov"]}
+    {"language":"English","query":"I need money help for my college studies", "relevant":["nsp","csss","nsp-post-matric"]},
+    {"language":"Hindi","query":"मुझे कॉलेज की पढ़ाई के लिए छात्रवृत्ति चाहिए", "relevant":["nsp","csss","nsp-post-matric"]},
+    {"language":"Tamil","query":"பெண்கள் பொறியியல் படிப்புக்கான உதவித்தொகை", "relevant":["aicte-pragati"]},
+    {"language":"Telugu","query":"నాకు ఉద్యోగం కావాలి, కెరీర్ మార్గదర్శకం కావాలి", "relevant":["ncs"]},
+    {"language":"Bengali","query":"দক্ষতা প্রশিক্ষণ ও সার্টিফিকেট কোর্স খুঁজছি", "relevant":["skill-india"]},
+    {"language":"Marathi","query":"मला विज्ञान पदवीसाठी शिष्यवृत्ती हवी आहे", "relevant":["inspire-she","nsp","csss"]},
+    {"language":"Gujarati","query":"મને સરકારની સ્પર્ધા અથવા ક્વિઝમાં ભાગ લેવો છે", "relevant":["mygov"]}
 ]
 
 
@@ -34,7 +35,8 @@ async def main():
     report = {
         "model": "BharatGen Param 2 Embedding",
         "mode": "live Param 2",
-        "test_cases": len(CASES),\n        "languages_tested": sorted({case["language"] for case in CASES}),
+        "test_cases": len(CASES),
+        "languages_tested": sorted({case["language"] for case in CASES}),\n        "languages_tested": sorted({case["language"] for case in CASES}),
         "recall_at_5": round(sum(recalls) / len(recalls), 4),
         "precision_at_5": round(sum(precisions) / len(precisions), 4),
         "mrr_at_5": round(sum(reciprocal_ranks) / len(reciprocal_ranks), 4),
