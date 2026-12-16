@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: sarvashrest-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: PARAM2_API_KEY
+        sync: false
+      - key: PARAM2_EMBEDDINGS_URL
+        sync: false
+      - key: PARAM2_DIMENSIONS
+        value: "1024"
+      - key: PARAM2_API_KEY_HEADER
+        value: Authorization
+      - key: PARAM2_API_KEY_PREFIX
+        value: Bearer
