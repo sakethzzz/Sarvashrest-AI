@@ -119,7 +119,8 @@ function SearchApp({ onHome, theme, onTheme, mode, onMode }) {
   const [category, setCategory] = useState("All");
   const [education, setEducation] = useState("All");
   const [language, setLanguage] = useState("Auto-detect");
-  const [results, setResults] = useState([]);\n  const [catalogue, setCatalogue] = useState([]);
+  const [results, setResults] = useState([]);
+  const [catalogue, setCatalogue] = useState([]);
   const [searched, setSearched] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -129,7 +130,8 @@ function SearchApp({ onHome, theme, onTheme, mode, onMode }) {
   const [view, setView] = useState("search");
 
   useEffect(() => {
-    fetch("/api/health").then(r=>r.json()).then(d=>setApiMode(d.mode || "demo")).catch(()=>setApiMode("offline"));\n    fetch("/api/catalogue").then(r=>r.json()).then(d=>setCatalogue(d.records || [])).catch(()=>setCatalogue([]));
+    fetch("/api/health").then(r=>r.json()).then(d=>setApiMode(d.mode || "demo")).catch(()=>setApiMode("offline"));
+    fetch("/api/catalogue").then(r=>r.json()).then(d=>setCatalogue(d.records || [])).catch(()=>setCatalogue([]));
   }, []);
 
   useEffect(() => localStorage.setItem("sarva-saved", JSON.stringify(saved)), [saved]);
