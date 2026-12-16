@@ -45,8 +45,9 @@ async def embed(texts: list[str], *, query: bool = False) -> list[list[float]]:
 
     timeout = float(os.getenv("PARAM2_TIMEOUT_SECONDS", "25"))
     auth_header = os.getenv("PARAM2_API_KEY_HEADER", "Authorization").strip()
-    auth_prefix = os.getenv("PARAM2_API_KEY_PREFIX", "Bearer ")
-    headers = {auth_header: f"{auth_prefix}{key}", "Content-Type": "application/json"}
+    auth_prefix = os.getenv("PARAM2_API_KEY_PREFIX", "Bearer").strip()
+    auth_value = f"{auth_prefix} {key}".strip() if auth_prefix else key
+    headers = {auth_header: auth_value, "Content-Type": "application/json"}
 
     try:
         async with httpx.AsyncClient(timeout=timeout) as client:
