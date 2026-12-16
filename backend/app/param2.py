@@ -34,7 +34,7 @@ def _positive_float(name: str, default: str) -> float:
 async def embed(texts: list[str], *, query: bool = False) -> list[list[float]]:
     """Call the single permitted AI model. URL and model ID come from event instructions."""
     url = os.getenv("PARAM2_EMBEDDINGS_URL", "").strip()
-    key = os.getenv("PARAM2_API_KEY", "").strip()
+    key = (os.getenv("PARAM2_API_KEY_V2", "") or os.getenv("PARAM2_API_KEY", "")).strip()
     if not url or not key:
         raise Param2ConfigurationError(
             "Set PARAM2_API_KEY and PARAM2_EMBEDDINGS_URL from the BharatGen access email."
