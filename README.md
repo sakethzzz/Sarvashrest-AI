@@ -72,6 +72,16 @@ Use the exact endpoint, model identifier and authentication header specified in 
 
 If no endpoint/key is configured, the backend exposes a clearly labelled **DEMO MODE** using deterministic lexical matching so the interface can be explored. Demo-mode results are not Param 2 results and must not be presented as model evaluation.
 
+### Run both services with Docker
+
+Copy `backend/.env.example` to `backend/.env`, enter the event endpoint and key, then run from the repository root:
+
+```bash
+docker compose up --build
+```
+
+Open `http://localhost:5173`. The API health check is at `http://localhost:8000/api/health`. If Docker is unavailable, use the manual steps below.
+
 ### Frontend
 
 ```bash
@@ -91,6 +101,8 @@ Vite proxies `/api` to `http://localhost:8000`. Open the local URL printed by Vi
 | `PARAM2_MODEL` | Optional model identifier; set only if required by the event gateway |
 | `PARAM2_DIMENSIONS` | 256, 512, 1024 or 2048 |
 | `PARAM2_TIMEOUT_SECONDS` | Request timeout |
+| `PARAM2_API_KEY_HEADER` | Auth header name (default `Authorization`) |
+| `PARAM2_API_KEY_PREFIX` | Auth prefix (default `Bearer`; blank for a raw API-key header) |
 | `CORS_ORIGINS` | Allowed frontend origins |
 
 ## Evaluation
@@ -130,7 +142,9 @@ backend/
     evaluate.py
     data/opportunities.json
   .env.example
+  Dockerfile
   requirements.txt
+  tests/test_retrieval.py
 frontend/
   src/
     App.jsx
@@ -139,6 +153,8 @@ frontend/
   index.html
   package.json
   vite.config.js
+  Dockerfile
+docker-compose.yml
 ```
 
 ## License
