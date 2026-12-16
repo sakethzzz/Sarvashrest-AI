@@ -27,3 +27,15 @@ jobs:
           node-version: "20"
       - run: cd frontend && npm install
       - run: cd frontend && npm run build
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: backend/Dockerfile
+          push: false
+          tags: sarvashrest-ai:ci
