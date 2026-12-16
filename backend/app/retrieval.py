@@ -61,7 +61,12 @@ async def search(query: str, category: str = "All", education: str = "All", limi
     if param2.configured():
         passages = [f'{item["title"]}. {item["summary"]}. {" ".join(item.get("keywords", []))}' for item in selected]
         vectors = await param2.embed([query], query=True)
-        doc_vectors = await param2.embed(passages, query=False)
+        cache_key = (int(os.getenv("PARAM2_DIMENSIONS", "1024")), tuple(item["id"] for item in selected))
+        doc_vectors = _DOC_VECTOR_CACHE.get(cache_key)
+        if doc_vectors is None:
+            doc_vectors = await param2.embed(passages, query=False)
+            _DOC_VECTOR_CACHE.clear()  # retain one active catalogue/configuration in memory
+            _DOC_VECTOR_CACHE[cache_key] = doc_vectors
         scored = [(item, _cosine(vectors[0], vector)) for item, vector in zip(selected, doc_vectors)]
         mode = "param2"
     else:
