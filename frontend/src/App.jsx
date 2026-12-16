@@ -144,7 +144,7 @@ function SearchApp({ onHome, theme, onTheme, mode, onMode }) {
     try {
       const response = await fetch("/api/search", {
         method:"POST", headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({query:clean,category,education,limit:8})
+        body:JSON.stringify({query:clean,category,education,language,limit:8})
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.detail || "Search could not be completed.");
