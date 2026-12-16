@@ -9,7 +9,7 @@ from typing import Any
 
 from . import param2
 
-DATA_PATH = Path(__file__).parent / "data" / "opportunities.json"
+DATA_PATH = Path(__file__).parent / "data" / "opportunities.json"\n_DOC_VECTOR_CACHE: dict[tuple[int, tuple[str, ...]], list[list[float]]] = {}
 
 
 def load_records() -> list[dict[str, Any]]:
