@@ -41,7 +41,7 @@ function ResultCard({ item, index, saved, onSave, mode }) {
       {item.eligibility?.slice(0, 2).map((line, i) => <p key={i}><Check size={14}/>{line}</p>)}
     </div>
     <div className="result-foot">
-      <div className="match-info"><span className="match-dot"/><span>{item.match_label || "Saved opportunity"}</span>{mode === "param2" && typeof item.score === "number" && <span className="score" title="Raw cosine similarity; not a probability or eligibility score">{item.score.toFixed(3)} cosine</span>}{mode === "demo" && <span className="score">sample match</span>}</div>
+      <div className="match-info"><span className="match-dot"/><span>{item.match_label || "Saved opportunity"}</span>{mode === "param2" && typeof item.score === "number" && <span className="score" title="Raw cosine similarity; not a probability or eligibility score">{item.score.toFixed(3)} cosine</span>}</div>
       <a className="text-link" href={item.source_url} target="_blank" rel="noreferrer">Official source <ExternalLink size={13}/></a>
     </div>
     <div className="source-note">{item.source_name} · {item.source_type}</div>
