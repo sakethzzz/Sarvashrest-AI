@@ -28,7 +28,7 @@ function Logo({ compact = false }) {
   </a>;
 }
 
-function ResultCard({ item, index, saved, onSave }) {
+function ResultCard({ item, index, saved, onSave, mode }) {
   return <motion.article className="result-card" layout initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .055, duration: .38 }}>
     <div className="result-topline">
       <span className="eyebrow">{item.category}</span>
@@ -41,7 +41,7 @@ function ResultCard({ item, index, saved, onSave }) {
       {item.eligibility?.slice(0, 2).map((line, i) => <p key={i}><Check size={14}/>{line}</p>)}
     </div>
     <div className="result-foot">
-      <div className="match-info"><span className="match-dot"/><span>{item.match_label || "Saved opportunity"}</span>{typeof item.score === "number" && <span className="score" title="Raw similarity score, not a calibrated probability">{Math.round(item.score * 100)} similarity</span>}</div>
+      <div className="match-info"><span className="match-dot"/><span>{item.match_label || "Saved opportunity"}</span>{mode === "param2" && typeof item.score === "number" && <span className="score" title="Raw cosine similarity; not a probability or eligibility score">{item.score.toFixed(3)} cosine</span>}{mode === "demo" && <span className="score">sample match</span>}</div>
       <a className="text-link" href={item.source_url} target="_blank" rel="noreferrer">Official source <ExternalLink size={13}/></a>
     </div>
     <div className="source-note">{item.source_name} · {item.source_type}</div>
@@ -189,10 +189,10 @@ function SearchApp({ onHome, theme, onTheme, mode, onMode }) {
             <div className="results-heading"><div><span className="eyebrow">YOUR DISCOVERY</span><h2>{results.length? "A few paths worth exploring":"No close matches just yet"}</h2><p>{results.length? `We found ${results.length} catalogue matches for your question.`:"Try a broader phrase or remove a filter. We won't invent a result."}</p></div><span className="result-count">{results.length.toString().padStart(2,"0")} RESULTS</span></div>
             {apiMode==="demo"&&<div className="demo-notice"><Sparkles size={15}/> Sample experience: lexical matching is active. Connect the BharatGen event API to enable Param 2 semantic retrieval.</div>}
             {apiMode==="offline"&&<div className="demo-notice warning"><Activity size={15}/> Search service is offline. Start the FastAPI backend to continue.</div>}
-            <div className="results-grid">{results.map((item,index)=><ResultCard key={item.id} item={item} index={index} saved={saved.includes(item.id)} onSave={toggleSave}/>)}</div>
+            <div className="results-grid">{results.map((item,index)=><ResultCard key={item.id} item={item} index={index} saved={saved.includes(item.id)} onSave={toggleSave} mode={apiMode}/>)}</div>
             <p className="results-disclaimer">Information is a discovery aid, not an eligibility decision. Verify current details, dates and requirements with the official source.</p>
           </div>}
-        </> : <div className="saved-view"><span className="eyebrow">KEPT CLOSE</span><h1>Your saved <em>possibilities.</em></h1><p>Your saved items stay on this device between visits.</p>{saved.length===0?<div className="empty-state"><Heart size={24}/><h3>Nothing saved yet</h3><p>Explore opportunities and tap the heart to keep one here.</p><button className="quiet-link" onClick={()=>setView("search")}>Back to discover <ArrowRight size={14}/></button></div>:<div className="results-grid">{visibleSaved.map((item,index)=><ResultCard key={item.id} item={item} index={index} saved={true} onSave={toggleSave}/>)}</div>}</div>}
+        </> : <div className="saved-view"><span className="eyebrow">KEPT CLOSE</span><h1>Your saved <em>possibilities.</em></h1><p>Your saved items stay on this device between visits.</p>{saved.length===0?<div className="empty-state"><Heart size={24}/><h3>Nothing saved yet</h3><p>Explore opportunities and tap the heart to keep one here.</p><button className="quiet-link" onClick={()=>setView("search")}>Back to discover <ArrowRight size={14}/></button></div>:<div className="results-grid">{visibleSaved.map((item,index)=><ResultCard key={item.id} item={item} index={index} saved={true} onSave={toggleSave} mode={apiMode}/>)}</div>}</div>}
       </section>
     </div>
     <footer className="app-footer"><span>© 2026 SARVASHREST AI</span><span>Meaning-first discovery · Powered by BharatGen Param 2</span><a href="https://bharatgen.com/models/text/param-2-embedding/" target="_blank" rel="noreferrer">About the model <ExternalLink size={12}/></a></footer>
