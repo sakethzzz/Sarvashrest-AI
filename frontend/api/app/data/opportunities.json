@@ -1,132 +1,356 @@
 [
   {
-    "id":"nsp",
-    "title":"National Scholarship Portal",
-    "category":"Scholarships",
-    "summary":"A Government of India one-stop portal for discovering and applying to scholarship schemes offered by central ministries, state governments and other agencies.",
-    "eligibility":["Eligibility varies by scheme, state, course and applicant category.","Applicants should check the current scheme guidelines and application window on the official portal."],
-    "education_levels":["School","Undergraduate","Postgraduate"],
-    "keywords":["scholarship","financial aid","college fees","tuition","student support","central scholarship","state scholarship","राष्ट्रीय छात्रवृत्ति"],
-    "source_name":"National Scholarship Portal",
-    "source_url":"https://scholarships.gov.in/",
-    "source_type":"Government of India",
-    "notice":"The portal hosts multiple schemes; eligibility and deadlines differ by scheme."
+    "id": "nsp",
+    "title": "National Scholarship Portal",
+    "category": "Scholarships",
+    "summary": "A Government of India one-stop portal for discovering and applying to scholarship schemes offered by central ministries, state governments and other agencies.",
+    "eligibility": [
+      "Eligibility varies by scheme, state, course and applicant category.",
+      "Applicants should check the current scheme guidelines and application window on the official portal."
+    ],
+    "education_levels": [
+      "School",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "keywords": [
+      "scholarship",
+      "financial aid",
+      "college fees",
+      "tuition",
+      "student support",
+      "central scholarship",
+      "state scholarship",
+      "राष्ट्रीय छात्रवृत्ति"
+    ],
+    "source_name": "National Scholarship Portal",
+    "source_url": "https://scholarships.gov.in/",
+    "source_type": "Government of India",
+    "notice": "The portal hosts multiple schemes; eligibility and deadlines differ by scheme."
   },
   {
-    "id":"csss",
-    "title":"Central Sector Scheme of Scholarship for College and University Students",
-    "category":"Scholarships",
-    "summary":"A central scholarship scheme intended to support meritorious students from economically weaker families pursuing higher education, subject to the current official eligibility rules.",
-    "eligibility":["Selection is based on Class XII performance and applicable family-income criteria.","Applicants must meet the current course, attendance and renewal conditions published by the Ministry."],
-    "education_levels":["Undergraduate","Postgraduate"],
-    "keywords":["college scholarship","university student","class 12 marks","merit scholarship","higher education financial support"],
-    "source_name":"Department of Higher Education",
-    "source_url":"https://www.education.gov.in/scholarships",
-    "source_type":"Government of India",
-    "notice":"Confirm the active notification and income ceiling before applying."
+    "id": "csss",
+    "title": "Central Sector Scheme of Scholarship for College and University Students",
+    "category": "Scholarships",
+    "summary": "A central scholarship scheme intended to support meritorious students from economically weaker families pursuing higher education, subject to the current official eligibility rules.",
+    "eligibility": [
+      "Selection is based on Class XII performance and applicable family-income criteria.",
+      "Applicants must meet the current course, attendance and renewal conditions published by the Ministry."
+    ],
+    "education_levels": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "keywords": [
+      "college scholarship",
+      "university student",
+      "class 12 marks",
+      "merit scholarship",
+      "higher education financial support"
+    ],
+    "source_name": "Department of Higher Education",
+    "source_url": "https://www.education.gov.in/scholarships",
+    "source_type": "Government of India",
+    "notice": "Confirm the active notification and income ceiling before applying."
   },
   {
-    "id":"aicte-pragati",
-    "title":"AICTE Pragati Scholarship",
-    "category":"Scholarships",
-    "summary":"Scholarship support for eligible girl students admitted to approved technical diploma or degree programmes, subject to AICTE's current scheme guidelines.",
-    "eligibility":["For eligible girl students in approved technical institutions and programmes.","The current notification defines family-income, admission and application requirements."],
-    "education_levels":["Diploma","Undergraduate"],
-    "keywords":["women in engineering","girl student","technical education","AICTE","engineering scholarship","प्रगति छात्रवृत्ति"],
-    "source_name":"AICTE",
-    "source_url":"https://www.aicte-india.org/",
-    "source_type":"Government statutory body",
-    "notice":"Check the latest AICTE Pragati notification for exact conditions and deadlines."
+    "id": "aicte-pragati",
+    "title": "AICTE Pragati Scholarship",
+    "category": "Scholarships",
+    "summary": "Scholarship support for eligible girl students admitted to approved technical diploma or degree programmes, subject to AICTE's current scheme guidelines.",
+    "eligibility": [
+      "For eligible girl students in approved technical institutions and programmes.",
+      "The current notification defines family-income, admission and application requirements."
+    ],
+    "education_levels": [
+      "Diploma",
+      "Undergraduate"
+    ],
+    "keywords": [
+      "women in engineering",
+      "girl student",
+      "technical education",
+      "AICTE",
+      "engineering scholarship",
+      "प्रगति छात्रवृत्ति"
+    ],
+    "source_name": "AICTE",
+    "source_url": "https://www.aicte-india.org/",
+    "source_type": "Government statutory body",
+    "notice": "Check the latest AICTE Pragati notification for exact conditions and deadlines."
   },
   {
-    "id":"aicte-saksham",
-    "title":"AICTE Saksham Scholarship",
-    "category":"Scholarships",
-    "summary":"Scholarship support for eligible specially-abled students pursuing approved technical diploma or degree courses.",
-    "eligibility":["For eligible students with benchmark disability as defined in the current scheme rules.","Institution, course, admission and income conditions are specified by AICTE."],
-    "education_levels":["Diploma","Undergraduate"],
-    "keywords":["disability scholarship","specially abled student","technical education","AICTE","accessible education"],
-    "source_name":"AICTE",
-    "source_url":"https://www.aicte-india.org/",
-    "source_type":"Government statutory body",
-    "notice":"Verify disability and income criteria in the current official notification."
+    "id": "aicte-saksham",
+    "title": "AICTE Saksham Scholarship",
+    "category": "Scholarships",
+    "summary": "Scholarship support for eligible specially-abled students pursuing approved technical diploma or degree courses.",
+    "eligibility": [
+      "For eligible students with benchmark disability as defined in the current scheme rules.",
+      "Institution, course, admission and income conditions are specified by AICTE."
+    ],
+    "education_levels": [
+      "Diploma",
+      "Undergraduate"
+    ],
+    "keywords": [
+      "disability scholarship",
+      "specially abled student",
+      "technical education",
+      "AICTE",
+      "accessible education"
+    ],
+    "source_name": "AICTE",
+    "source_url": "https://www.aicte-india.org/",
+    "source_type": "Government statutory body",
+    "notice": "Verify disability and income criteria in the current official notification."
   },
   {
-    "id":"pm-yasasvi",
-    "title":"PM-YASASVI",
-    "category":"Scholarships",
-    "summary":"A Government of India umbrella initiative for educational support for eligible students from notified disadvantaged communities, with components and eligibility defined in official guidelines.",
-    "eligibility":["Target groups, class level, income ceiling and benefits depend on the current component guidelines.","Check the Ministry's current notification and application portal."],
-    "education_levels":["School","Undergraduate"],
-    "keywords":["OBC scholarship","EBC scholarship","DNT scholarship","school support","education assistance","PM YASASVI"],
-    "source_name":"Ministry of Social Justice and Empowerment",
-    "source_url":"https://socialjustice.gov.in/",
-    "source_type":"Government of India",
-    "notice":"Scheme components and administration may change; verify current notices."
+    "id": "pm-yasasvi",
+    "title": "PM-YASASVI",
+    "category": "Scholarships",
+    "summary": "A Government of India umbrella initiative for educational support for eligible students from notified disadvantaged communities, with components and eligibility defined in official guidelines.",
+    "eligibility": [
+      "Target groups, class level, income ceiling and benefits depend on the current component guidelines.",
+      "Check the Ministry's current notification and application portal."
+    ],
+    "education_levels": [
+      "School",
+      "Undergraduate"
+    ],
+    "keywords": [
+      "OBC scholarship",
+      "EBC scholarship",
+      "DNT scholarship",
+      "school support",
+      "education assistance",
+      "PM YASASVI"
+    ],
+    "source_name": "Ministry of Social Justice and Empowerment",
+    "source_url": "https://socialjustice.gov.in/",
+    "source_type": "Government of India",
+    "notice": "Scheme components and administration may change; verify current notices."
   },
   {
-    "id":"nsp-post-matric",
-    "title":"Post-Matric Scholarship Schemes",
-    "category":"Scholarships",
-    "summary":"Post-matric scholarship programmes administered by central and state authorities for eligible students continuing education after secondary school.",
-    "eligibility":["Eligibility depends on the specific community, state, course and income rules.","Applications and renewals are subject to the relevant authority's active notification."],
-    "education_levels":["Undergraduate","Postgraduate"],
-    "keywords":["post matric scholarship","after class 10","college student financial assistance","state scholarship","higher studies"],
-    "source_name":"National Scholarship Portal",
-    "source_url":"https://scholarships.gov.in/",
-    "source_type":"Government of India",
-    "notice":"This is a family of schemes, not one universal benefit."
+    "id": "nsp-post-matric",
+    "title": "Post-Matric Scholarship Schemes",
+    "category": "Scholarships",
+    "summary": "Post-matric scholarship programmes administered by central and state authorities for eligible students continuing education after secondary school.",
+    "eligibility": [
+      "Eligibility depends on the specific community, state, course and income rules.",
+      "Applications and renewals are subject to the relevant authority's active notification."
+    ],
+    "education_levels": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "keywords": [
+      "post matric scholarship",
+      "after class 10",
+      "college student financial assistance",
+      "state scholarship",
+      "higher studies"
+    ],
+    "source_name": "National Scholarship Portal",
+    "source_url": "https://scholarships.gov.in/",
+    "source_type": "Government of India",
+    "notice": "This is a family of schemes, not one universal benefit."
   },
   {
-    "id":"inspire-she",
-    "title":"INSPIRE Scholarship for Higher Education (SHE)",
-    "category":"Scholarships",
-    "summary":"A Department of Science and Technology programme supporting students pursuing eligible basic and natural science degrees, under the published INSPIRE criteria.",
-    "eligibility":["For students meeting the programme's academic and eligible degree criteria.","Subject areas, selection routes and application windows are defined in the current call."],
-    "education_levels":["Undergraduate"],
-    "keywords":["science scholarship","basic sciences","natural sciences","research career","DST INSPIRE","BSc scholarship"],
-    "source_name":"INSPIRE Programme",
-    "source_url":"https://online-inspire.gov.in/",
-    "source_type":"Government of India",
-    "notice":"Check the current INSPIRE-SHE call and eligible subject list."
+    "id": "inspire-she",
+    "title": "INSPIRE Scholarship for Higher Education (SHE)",
+    "category": "Scholarships",
+    "summary": "A Department of Science and Technology programme supporting students pursuing eligible basic and natural science degrees, under the published INSPIRE criteria.",
+    "eligibility": [
+      "For students meeting the programme's academic and eligible degree criteria.",
+      "Subject areas, selection routes and application windows are defined in the current call."
+    ],
+    "education_levels": [
+      "Undergraduate"
+    ],
+    "keywords": [
+      "science scholarship",
+      "basic sciences",
+      "natural sciences",
+      "research career",
+      "DST INSPIRE",
+      "BSc scholarship"
+    ],
+    "source_name": "INSPIRE Programme",
+    "source_url": "https://online-inspire.gov.in/",
+    "source_type": "Government of India",
+    "notice": "Check the current INSPIRE-SHE call and eligible subject list."
   },
   {
-    "id":"ncs",
-    "title":"National Career Service",
-    "category":"Jobs & Careers",
-    "summary":"A Ministry of Labour and Employment platform connecting jobseekers, employers, counsellors and career services.",
-    "eligibility":["Services and vacancies have their own qualification and employer-defined requirements.","Use the official portal to verify the vacancy and employer details."],
-    "education_levels":["School","Diploma","Undergraduate","Postgraduate"],
-    "keywords":["job search","employment","career counselling","vacancy","resume","job matching"],
-    "source_name":"National Career Service",
-    "source_url":"https://www.ncs.gov.in/",
-    "source_type":"Government of India",
-    "notice":"Check vacancy details and employer legitimacy on the official portal."
+    "id": "ncs",
+    "title": "National Career Service",
+    "category": "Jobs & Careers",
+    "summary": "A Ministry of Labour and Employment platform connecting jobseekers, employers, counsellors and career services.",
+    "eligibility": [
+      "Services and vacancies have their own qualification and employer-defined requirements.",
+      "Use the official portal to verify the vacancy and employer details."
+    ],
+    "education_levels": [
+      "School",
+      "Diploma",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "keywords": [
+      "job search",
+      "employment",
+      "career counselling",
+      "vacancy",
+      "resume",
+      "job matching"
+    ],
+    "source_name": "National Career Service",
+    "source_url": "https://www.ncs.gov.in/",
+    "source_type": "Government of India",
+    "notice": "Check vacancy details and employer legitimacy on the official portal."
   },
   {
-    "id":"skill-india",
-    "title":"Skill India Digital Hub",
-    "category":"Skills & Training",
-    "summary":"A national digital platform for discovering skill-development, training and credential opportunities across participating providers.",
-    "eligibility":["Course eligibility, fees, availability and certification depend on the listed programme and provider.","Confirm details on the official platform before enrolling."],
-    "education_levels":["School","Diploma","Undergraduate","Postgraduate"],
-    "keywords":["skill training","vocational course","certification","upskilling","digital skills","apprenticeship"],
-    "source_name":"Skill India Digital Hub",
-    "source_url":"https://www.skillindiadigital.gov.in/",
-    "source_type":"Government of India",
-    "notice":"Course availability and provider terms can change."
+    "id": "skill-india",
+    "title": "Skill India Digital Hub",
+    "category": "Skills & Training",
+    "summary": "A national digital platform for discovering skill-development, training and credential opportunities across participating providers.",
+    "eligibility": [
+      "Course eligibility, fees, availability and certification depend on the listed programme and provider.",
+      "Confirm details on the official platform before enrolling."
+    ],
+    "education_levels": [
+      "School",
+      "Diploma",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "keywords": [
+      "skill training",
+      "vocational course",
+      "certification",
+      "upskilling",
+      "digital skills",
+      "apprenticeship"
+    ],
+    "source_name": "Skill India Digital Hub",
+    "source_url": "https://www.skillindiadigital.gov.in/",
+    "source_type": "Government of India",
+    "notice": "Course availability and provider terms can change."
   },
   {
-    "id":"mygov",
-    "title":"MyGov India",
-    "category":"Public Opportunities",
-    "summary":"The Government of India's citizen-engagement platform for consultations, discussions, quizzes, tasks and public participation opportunities.",
-    "eligibility":["Each activity has its own participation rules, dates and eligibility.","Read the activity's official terms before participating."],
-    "education_levels":["School","Diploma","Undergraduate","Postgraduate"],
-    "keywords":["government competitions","quizzes","citizen participation","public consultation","innovation challenge","essay contest"],
-    "source_name":"MyGov India",
-    "source_url":"https://www.mygov.in/",
-    "source_type":"Government of India",
-    "notice":"Individual activities have separate closing dates and rules."
+    "id": "mygov",
+    "title": "MyGov India",
+    "category": "Public Opportunities",
+    "summary": "The Government of India's citizen-engagement platform for consultations, discussions, quizzes, tasks and public participation opportunities.",
+    "eligibility": [
+      "Each activity has its own participation rules, dates and eligibility.",
+      "Read the activity's official terms before participating."
+    ],
+    "education_levels": [
+      "School",
+      "Diploma",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "keywords": [
+      "government competitions",
+      "quizzes",
+      "citizen participation",
+      "public consultation",
+      "innovation challenge",
+      "essay contest"
+    ],
+    "source_name": "MyGov India",
+    "source_url": "https://www.mygov.in/",
+    "source_type": "Government of India",
+    "notice": "Individual activities have separate closing dates and rules."
+  },
+  {
+    "id": "aicte-internships",
+    "title": "AICTE National Internship Portal",
+    "category": "Jobs & Careers",
+    "summary": "The National Internship Portal operated by AICTE under the Ministry of Education lists internship opportunities from participating government bodies, institutions and organisations for eligible students.",
+    "eligibility": [
+      "Applicants should review the specific posting for degree, branch, year, location, skills, duration and any selection conditions.",
+      "The portal states that student registration and applications are free; confirm current posting details on the official portal."
+    ],
+    "education_levels": [
+      "Diploma",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "keywords": [
+      "internship",
+      "engineering internship",
+      "student internship",
+      "AICTE",
+      "Ministry of Education",
+      "paid internship",
+      "government internship",
+      "इंटर्नशिप",
+      "छात्र इंटर्नशिप"
+    ],
+    "source_name": "AICTE National Internship Portal",
+    "source_url": "https://internship.aicte-india.org/",
+    "source_type": "AICTE · Ministry of Education",
+    "notice": "Postings and availability change. Check each live posting and its official terms."
+  },
+  {
+    "id": "pm-internship",
+    "title": "Prime Minister's Internship Scheme",
+    "category": "Jobs & Careers",
+    "summary": "A Ministry of Corporate Affairs initiative offering eligible young people structured workplace exposure through participating companies and the official PM Internship Scheme portal.",
+    "eligibility": [
+      "Eligibility, age, education, employment status, stipend and duration are defined by the current phase guidelines and individual opportunities.",
+      "Check the latest official notification before applying; eligibility rules may be updated."
+    ],
+    "education_levels": [
+      "Diploma",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "keywords": [
+      "PM internship",
+      "prime minister internship scheme",
+      "paid internship",
+      "corporate internship",
+      "youth internship",
+      "MCA",
+      "प्रधानमंत्री इंटर्नशिप योजना",
+      "भुगतान वाली इंटर्नशिप"
+    ],
+    "source_name": "Ministry of Corporate Affairs",
+    "source_url": "https://pminternship.mca.gov.in/",
+    "source_type": "Government of India",
+    "notice": "Scheme phases and eligibility can change. Verify the current phase and portal notice."
+  },
+  {
+    "id": "naps-2",
+    "title": "National Apprenticeship Promotion Scheme 2.0",
+    "category": "Jobs & Careers",
+    "summary": "A Government of India apprenticeship initiative supporting workplace-based training and practical experience across participating employers and sectors.",
+    "eligibility": [
+      "Candidates must meet the age, education or technical qualification for the specific trade and employer posting.",
+      "Duration, stipend, location and selection conditions vary. Review the apprenticeship contract and current portal notice."
+    ],
+    "education_levels": [
+      "School",
+      "Diploma",
+      "Undergraduate"
+    ],
+    "keywords": [
+      "apprenticeship",
+      "apprentice",
+      "NAPS 2.0",
+      "work based training",
+      "stipend",
+      "ITI",
+      "vocational training",
+      "कौशल प्रशिक्षण",
+      "अप्रेंटिसशिप"
+    ],
+    "source_name": "Apprenticeship India",
+    "source_url": "https://www.apprenticeshipindia.gov.in/",
+    "source_type": "Government of India · MSDE",
+    "notice": "Individual apprenticeship vacancies have separate eligibility, stipend and duration conditions."
   }
 ]
