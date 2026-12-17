@@ -14,6 +14,12 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(len({item["id"] for item in records}), len(records))
         self.assertTrue(all(item.get("source_url", "").startswith("https://") for item in records))
 
+    def test_param2_configuration_requires_key_and_endpoint(self):
+        with patch.dict("os.environ", {"PARAM2_API_KEY": "", "PARAM2_API_KEY_V2": "", "PARAM2_EMBEDDINGS_URL": ""}, clear=False):
+            self.assertFalse(param2.configured())
+        with patch.dict("os.environ", {"PARAM2_API_KEY_V2": "test-secret", "PARAM2_EMBEDDINGS_URL": "https://example.invalid/v1/embeddings"}, clear=False):
+            self.assertTrue(param2.configured())
+
     def test_demo_search_returns_relevant_opportunity(self):
         with patch("app.retrieval.param2.configured", return_value=False):
             result = asyncio.run(search("college scholarship support", limit=5))
