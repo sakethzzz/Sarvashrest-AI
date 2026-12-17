@@ -18,7 +18,8 @@ class Param2APIError(RuntimeError):
 
 
 def configured() -> bool:
-    return bool(os.getenv("PARAM2_API_KEY", "").strip() and os.getenv("PARAM2_EMBEDDINGS_URL", "").strip())
+    key = (os.getenv("PARAM2_API_KEY_V2", "") or os.getenv("PARAM2_API_KEY", "")).strip()
+    return bool(key and os.getenv("PARAM2_EMBEDDINGS_URL", "").strip())
 
 
 def _positive_float(name: str, default: str) -> float:
