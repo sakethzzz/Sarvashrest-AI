@@ -1,0 +1,64 @@
+[
+  {
+    "id": "en-01",
+    "language": "English",
+    "query": "I need financial support for undergraduate college studies",
+    "relevant": [
+      "nsp",
+      "csss",
+      "nsp-post-matric"
+    ]
+  },
+  {
+    "id": "hi-01",
+    "language": "Hindi",
+    "query": "मुझे कॉलेज की पढ़ाई के लिए छात्रवृत्ति चाहिए",
+    "relevant": [
+      "nsp",
+      "csss",
+      "nsp-post-matric"
+    ]
+  },
+  {
+    "id": "ta-01",
+    "language": "Tamil",
+    "query": "பெண்கள் பொறியியல் படிப்புக்கான உதவித்தொகை",
+    "relevant": [
+      "aicte-pragati"
+    ]
+  },
+  {
+    "id": "te-01",
+    "language": "Telugu",
+    "query": "నాకు ఉద్యోగం కావాలి, కెరీర్ మార్గదర్శకం కావాలి",
+    "relevant": [
+      "ncs"
+    ]
+  },
+  {
+    "id": "bn-01",
+    "language": "Bengali",
+    "query": "দক্ষতা প্রশিক্ষণ ও সার্টিফিকেট কোর্স খুঁজছি",
+    "relevant": [
+      "skill-india"
+    ]
+  },
+  {
+    "id": "mr-01",
+    "language": "Marathi",
+    "query": "मला विज्ञान पदवीसाठी शिष्यवृत्ती हवी आहे",
+    "relevant": [
+      "inspire-she",
+      "nsp",
+      "csss"
+    ]
+  },
+  {
+    "id": "gu-01",
+    "language": "Gujarati",
+    "query": "મને સરકારની સ્પર્ધા અથવા ક્વિઝમાં ભાગ લેવો છે",
+    "relevant": [
+      "mygov"
+    ]
+  }
+]
