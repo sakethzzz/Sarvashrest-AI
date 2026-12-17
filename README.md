@@ -1,149 +1,149 @@
 # SARVASHREST AI
-
 **One India. Many Languages. One Understanding.**
 
-SARVASHREST AI is a multilingual semantic discovery platform built for BharatGen Embeddathon 2026. It uses **BharatGen Param 2 Embedding as its only AI model** to retrieve relevant public opportunities across Indian languages.
+> Ask in your language. Discover opportunities by meaning.
 
-> The product is an information-discovery and retrieval system, not an AI chatbot. It does not generate answers with an LLM.
+SARVASHREST AI is a multilingual opportunity-discovery prototype for students and job seekers in India. A person can express an information need in one of 22 scheduled Indian languages or English and retrieve relevant catalogue entries, even when the catalogue text is written in another language.
 
-## What it does
+It is built for the **BharatGen Embeddathon 2026**. The product uses **BharatGen Param 2 Embedding as its only AI model**. It is a retrieval product, not a generative chatbot.
 
-- Search for scholarships, education support and public opportunities using natural-language queries.
-- Retrieve relevant records across languages using Param 2 embeddings.
-- Apply transparent, deterministic filters for category, education level and other structured fields.
-- Show source links, eligibility notes, update metadata and match explanations.
-- Provide an honest no-good-match state rather than inventing an answer.
-- Offer an evaluation view with retrieval metrics on a labelled test set.
+## Why it matters
+Opportunity information is scattered across government portals and institutions. Search is often English-first and keyword-dependent. SARVASHREST aims to reduce that language and discovery barrier with meaning-based retrieval and direct source links.
 
-## Product experience
+## What works in this repository
+- Responsive React interface with animated landing story and discovery workspace.
+- 23-language selector (22 scheduled Indian languages + English), native-script query input, and original-query submission.
+- Param 2 embedding client using the event-compatible OpenAI-style `/v1/embeddings` contract, query instruction, configurable dimensions and authentication header.
+- Cosine-similarity semantic ranking when the event endpoint is configured.
+- Clearly labelled lexical SAMPLE MODE when credentials/endpoint are absent; sample results are never reported as Param 2 evaluation.
+- Category and education-level filters, saved opportunities (browser-local), source links, empty/error/loading states, and persistent light/dark theme.
+- FastAPI health and catalogue endpoints.
+- Unit tests and a small starter evaluation set.
 
-A warm, minimal interface with a peach/terracotta/cream palette, responsive layouts, subtle motion, refined hover states and a persistent light/dark theme. Motion is progressive enhancement; search remains usable if animation is disabled.
+## Screens and experience
+1. **Landing:** product story, language-orbit visual, and how-it-works sections.
+2. **Discover:** natural-language query, language selector, category and education filters, ranked result cards.
+3. **Saved:** browser-local shortlist.
+4. **Trust cues:** explicit sample/live status, official source links, and eligibility disclaimers.
 
 ## Architecture
-
 ```
-React + Vite
-    |
-    | /api/search
-    v
-FastAPI backend
-    |
-    +--> Param 2 Embedding API (query + document vectors)
-    |
-    +--> cosine similarity + deterministic metadata filters
-    |
-    +--> curated opportunity records with source URLs
-    |
-    v
-ranked results + evidence + retrieval diagnostics
+React + Vite + Framer Motion
+        |
+        | /api/search
+        v
+FastAPI
+        |
+        +---- Param 2 Embedding /v1/embeddings
+        |       query instruction: "Retrieve text based on user query."
+        |       documents: no query instruction
+        |
+        +---- L2-normalized cosine similarity
+        |
+        +---- deterministic category / education filters
+        |
+        v
+Ranked catalogue entries + source evidence
 ```
 
-**Only model call:** Param 2 Embedding `/v1/embeddings` (configured by `PARAM2_EMBEDDINGS_URL`). No LLM, external embedding model or learned reranker is used.
+**Model-call disclosure:** the only model call made by the application is to BharatGen Param 2 Embedding at the configured `PARAM2_EMBEDDINGS_URL`. No LLM, translation model, external embedding model, generative chatbot, or learned reranker is used. Query text is passed in its original script. The application does not translate every query into English.
+
+## Param 2 setup
+
+The event access email contains the team-specific API key and the endpoint/authentication details. The endpoint is not guessed or hard-coded because the event gateway URL and auth contract must match the instructions sent to the team.
+
+1. Copy `backend/.env.example` to `backend/.env`.
+2. Fill in the exact endpoint and credentials from the event access email.
+3. Keep `.env` private; never commit the key.
+4. Run the backend and frontend, or configure the same variables as encrypted deployment secrets.
+
+Example variable names (values intentionally omitted):
+
+```env
+PARAM2_API_KEY=
+PARAM2_API_KEY_V2=
+PARAM2_EMBEDDINGS_URL=
+PARAM2_MODEL=
+PARAM2_DIMENSIONS=1024
+PARAM2_TIMEOUT_SECONDS=25
+PARAM2_API_KEY_HEADER=Authorization
+PARAM2_API_KEY_PREFIX=Bearer
+```
+
+The code accepts `PARAM2_API_KEY_V2` first and falls back to `PARAM2_API_KEY`. Set `PARAM2_MODEL` only if the event gateway requires it. Supported dimensions: 256, 512, 1024 or 2048. Use the same dimensions for query and document vectors.
+
+### Important deployment note
+The 1.4B model is not loaded inside Vercel. The app calls the event-hosted inference endpoint. If the team endpoint is not configured, the app remains in SAMPLE MODE. A local self-hosted option is possible using BharatGen's published vLLM container and a compatible GPU (the model page describes at least 8 GB free GPU memory); it is not a realistic free Vercel serverless workload.
 
 ## Run locally
 
-### Requirements
-- Node.js 18+
-- Python 3.10+
-
 ### Backend
-
 ```bash
 cd backend
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
+# macOS/Linux
+source .venv/bin/activate
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
 pip install -r requirements.txt
-copy .env.example .env  # Windows
-# cp .env.example .env  # macOS/Linux
+cp .env.example .env
 uvicorn app.main:app --reload --port 8000
 ```
 
-Set the event credentials in `backend/.env`:
-
-```env
-PARAM2_API_KEY=your_event_key
-PARAM2_EMBEDDINGS_URL=https://YOUR-EVENT-ENDPOINT/v1/embeddings
-PARAM2_MODEL=  # only if the event gateway requires a model field
-PARAM2_DIMENSIONS=1024
-```
-
-Use the exact endpoint, model identifier and authentication header specified in the BharatGen access email. The URL above is a placeholder, not a live endpoint. The key must never be committed.
-
-If no endpoint/key is configured, the backend exposes a clearly labelled **DEMO MODE** using deterministic lexical matching so the interface can be explored. Demo-mode results are not Param 2 results and must not be presented as model evaluation.
-
-### Run both services with Docker
-
-Copy `backend/.env.example` to `backend/.env`, enter the event endpoint and key, then run from the repository root:
-
-```bash
-docker compose up --build
-```
-
-Open `http://localhost:5173`. The API health check is at `http://localhost:8000/api/health`. If Docker is unavailable, use the manual steps below.
-
 ### Frontend
-
+In a second terminal:
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+Open the Vite URL (normally `http://localhost:5173`). Vite proxies `/api` to FastAPI.
 
-Vite proxies `/api` to `http://localhost:8000`. Open the local URL printed by Vite.
-
-## Deploy a shareable prototype
-
-The repository includes a Render Blueprint for a **single-service deployment**: the Docker build compiles the React UI, then FastAPI serves both the UI and API from the same origin. This avoids a separate frontend/backend CORS setup.
-
-1. Open [Render Blueprint](https://render.com/deploy) and connect this GitHub repository.
-2. Render detects `render.yaml` and creates the `sarvashrest-ai` web service.
-3. Add the event endpoint and private key in the service's Environment settings when available. Keep both as secret environment variables; never add them to GitHub.
-4. Deploy. The public URL serves the app; append `/api/health` to check whether it is in sample or live Param 2 mode.
-
-The free web service may spin down when idle. Until the BharatGen endpoint and key are configured, the UI deliberately displays **SAMPLE MODE** and uses only local lexical matching. A live Param 2 search is not claimed until the event API is configured and tested.
-
-## Environment variables
-
-| Variable | Purpose |
-|---|---|
-| `PARAM2_API_KEY` | Private event API key |
-| `PARAM2_EMBEDDINGS_URL` | Exact event embeddings endpoint |
-| `PARAM2_MODEL` | Optional model identifier; set only if required by the event gateway |
-| `PARAM2_DIMENSIONS` | 256, 512, 1024 or 2048 |
-| `PARAM2_TIMEOUT_SECONDS` | Request timeout |
-| `PARAM2_API_KEY_HEADER` | Auth header name (default `Authorization`) |
-| `PARAM2_API_KEY_PREFIX` | Auth prefix (default `Bearer`; blank for a raw API-key header) |
-| `CORS_ORIGINS` | Allowed frontend origins |
-
-## Evaluation
-
-The evaluation script measures Recall@5, Precision@5 and MRR on a small, human-labelled multilingual query set. Run it only with the Param 2 API configured:
-
+### Docker
+From the repository root:
 ```bash
-cd backend
-python -m app.evaluate
+cp backend/.env.example backend/.env
+docker compose up --build
+```
+Open `http://localhost:5173`. API health: `http://localhost:8000/api/health`.
+
+## API
+- `GET /api/health` — service state, model mode, catalogue count.
+- `GET /api/catalogue` — catalogue records and categories.
+- `POST /api/search` — accepts `query`, `category`, `education`, `language`, and `limit`.
+
+Example request:
+```json
+{"query":"मुझे कॉलेज की पढ़ाई के लिए छात्रवृत्ति चाहिए","category":"All","education":"Undergraduate","language":"हिन्दी","limit":8}
 ```
 
-Report the dataset size, language coverage, relevance-labeling method and whether results came from live Param 2 or demo mode. Do not claim benchmark scores that have not been measured.
+The `language` field is interface/diagnostic metadata; the original query is what is embedded. The model itself performs cross-language representation.
 
-## Data and limitations
+## Evaluation
+- Run backend checks: `cd backend && python -m unittest discover -s tests -v`.
+- Run the live evaluation only after configuring the event endpoint: `cd backend && python -m app.evaluate`.
+- The starter set currently contains seven illustrative cases across English, Hindi, Tamil, Telugu, Bengali, Marathi and Gujarati. Relevance labels must be reviewed by humans before publishing metrics.
+- The evaluation script refuses to report model metrics in SAMPLE MODE.
+- See [evaluation/README.md](evaluation/README.md) for methodology and limitations.
 
-The included opportunity records are a small starter catalogue with official source links. They are not a complete or automatically updated government database. Always verify deadlines and eligibility on the linked official source before applying. More records can be added to `backend/data/opportunities.json`.
+Do not claim 23-language application accuracy from model language coverage alone. Report the exact test set, catalogue size, labels, live/demo mode, and measured results.
 
-Language coverage follows the model's published scope: 22 scheduled Indian languages and English. Do not claim equal performance in every language; the model documentation notes weaker performance for Manipuri.
+## Data quality and limitations
+The committed catalogue is a small, curated starter set of public opportunity directories/programmes. It is not a complete or automatically refreshed national database. Many entries represent portals containing multiple schemes, not one guaranteed award. Eligibility, dates, amounts and availability vary; verify the current official notification before applying. No listing should be described as personally eligible without checking the scheme's current rules.
+
+## Security
+- Never commit `.env`, API keys, tokens, or private event credentials.
+- Use encrypted environment variables on deployment.
+- Do not place credentials in frontend variables (e.g. `VITE_*`).
+- The app returns generic API errors and does not echo gateway response bodies.
 
 ## Competition compliance
-
 - Param 2 Embedding is the only AI model called by the product.
-- Ranking uses vector similarity and transparent deterministic rules.
-- No generative chatbot, external embedding model or learned reranker.
-- Every model call is documented above.
-- API credentials are supplied through environment variables only.
-- Open-source libraries and public data are credited in their respective sources.
+- No LLM, external embedding model, translation model, or reranker is used.
+- Every model call is disclosed above.
+- Open-source dependencies are listed in `frontend/package.json` and backend requirements.
+- Public-source records link to their originating websites.
 
-## Repository structure
-
+## Repository map
 ```
 backend/
   app/
@@ -152,22 +152,25 @@ backend/
     retrieval.py
     evaluate.py
     data/opportunities.json
+  tests/test_retrieval.py
   .env.example
   Dockerfile
-  requirements.txt
-  tests/test_retrieval.py
 frontend/
-  src/
-    App.jsx
-    main.jsx
-    index.css
-  index.html
-  package.json
-  vite.config.js
-  Dockerfile
-docker-compose.yml
+  src/App.jsx
+  src/index.css
+  src/main.jsx
+  api/[...path].py
+evaluation/
+  README.md
+  test-cases.json
+README.md
+SUBMISSION_BRIEF.md
 ```
 
-## License
+## Official references
+- [BharatGen Embeddathon 2026 — rules, judging and submission checklist](https://bharatgen.com/events/embeddathon/)
+- [Param 2 Embedding model and serving instructions](https://bharatgen.com/models/text/param-2-embedding/)
+- [Param2-Embedding-1.4B model card](https://huggingface.co/bharatgenai/Param2-Embedding-1.4B)
 
-MIT for the original project code. Third-party data and dependencies retain their own licences and terms.
+## License
+Original project code: MIT. Third-party data and dependencies retain their own licences and terms.
