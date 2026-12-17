@@ -114,7 +114,7 @@ async def search(
         results.append({
             **item,
             "score": round(float(score), 4),
-            "match_label": "Strong semantic match" if score >= 0.55 else "Relevant match" if score >= 0.32 else "Possible match",
+            "match_label": ("Strong semantic match" if score >= 0.55 else "Relevant match" if score >= 0.32 else "Possible match") if mode == "param2" else "Sample keyword match",
             "why_matched": "Ranked by cross-language semantic similarity." if mode == "param2" else "Sample-mode keyword overlap; connect the event API for semantic retrieval."
         })
     return {
